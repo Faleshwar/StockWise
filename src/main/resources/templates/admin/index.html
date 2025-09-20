@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+	
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container">
+			<div class="row gap-3 mt-4">
+
+				<div class="col">
+					<div class="card text-center shadow-sm" style="width: 18rem;">
+						<div class="card-body">
+							<h5 class="card-title">Total Product Stock</h5>
+							<h6 class="card-subtitle mb-2 text-body-secondary" th:text="${totalStock}"></h6>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="card text-center shadow-sm" style="width: 18rem;">
+						<div class="card-body">
+							<h5 class="card-title">Total Categories</h5>
+							<h6 class="card-subtitle mb-2 text-body-secondary" th:text="${totalCat}"></h6>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="card text-center shadow-sm" style="width: 18rem;">
+						<div class="card-body">
+							<h5 class="card-title">Total Products</h5>
+							<h6 class="card-subtitle mb-2 text-body-secondary" th:text="${totalProducts}"></h6>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</section>
+
+
+	</main>
+	
+	<script th:replace="~{/fragments/script :: script}"></script>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container m-5">
+			<div class="text-danger msg text-center mb-3 fw-bold" th:if="${msg}" th:text="${msg}"></div>
+
+
+			<div class="d-flex justify-content-start">
+				<form method="get"
+					class="container w-50 d-flex align-items-center justify-content-center gap-2">
+					<div>
+						<label for="search" class="form-label">Search</label>
+						<input name="productName" type="text" class="form-control mb-2" id="search">
+					</div>
+					<div><button type="submit" class="btn btn-primary mt-4 mx-2">Search</button></div>
+
+				</form>
+				<form method="get"
+					class="container w-50 d-flex align-items-center justify-content-center gap-2">
+					<div>
+						<label for="filter" class="form-label">Filter by Category</label>
+						<select name="category" value="" id="filter" class="form-select mb-2"
+							aria-label="Default select example">
+							<option value="" selected disabled>Select Category</option>
+							<option th:each="c : ${categories}" th:value="${c.name}" th:text="${c.name}">One</option>
+						</select>
+					</div>
+					<div><button type="submit" class="btn btn-primary mt-4 mx-2">Filter</button></div>
+
+				</form>
+				<form method="get" class="container w-50 d-flex align-items-center justify-content-center gap-2">
+					<div>
+						<label for="filter" class="form-label">Selling price</label>
+						<input name="minPrice" placeholder="Min" type="text" id="filter" class="form-control mb-2"/>
+
+					</div>
+					<div>
+						<label for="filter" class="form-label">Selling Price</label>
+						<input name="maxPrice" placeholder="Max" type="text" id="filter" class="form-control mb-2"/>
+					</div>
+					<div><button type="submit" class="btn btn-primary mt-4 mx-2">Submit</button></div>
+
+				</form>
+			</div>
+
+			<table class="table table-hover">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Product Name</th>
+						<th scope="col">SKU</th>
+						<th scope="col">Category</th>
+						<th scope="col">Purchasing Price</th>
+						<th scope="col">Selling Price</th>
+						<th scope="col">Quantity</th>
+						<th scope="col">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="p,iter : ${productlist}">
+						<th scope="row" th:text="${iter.index}+1"></th>
+						<td th:text="${p.productName}"></td>
+						<td th:text="${p.sku}"></td>
+						<td th:text="${p.categoryDto.name}"></td>
+						<td th:text="${p.purchasingPrice}"></td>
+						<td th:text="${p.sellingPrice}"></td>
+						<td th:text="${p.quantity}"></td>
+						<td> <button th:onclick="setProductId([[${p.id}]])" type="button" class="btn btn-danger"
+								data-bs-toggle="modal" data-bs-target="#exampleModal">
+								Delete
+							</button>
+							<a href="#" th:href="@{/admin/product/{id}(id=${p.id})}" class="btn btn-warning">Edit</a>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<!-- Modal -->
+			<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+				aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h1 class="modal-title fs-5" id="exampleModalLabel">Are you sure want to delete this</h1>
+
+						</div>
+						<div class="modal-body">
+							<p>It will be deleted from the database</p>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-warning" data-bs-dismiss="modal">Cancel</button>
+							<button onclick="deleteProduct(event)" class="btn btn-danger"
+								data-bs-dismiss="modal">Proceed to Delete</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+	</main>
+
+
+
+	<script>
+		let productId = null;
+		function setProductId(id) {
+			productId = id;
+		}
+
+		function deleteProduct(event) {
+			event.preventDefault();
+			location.href = "/admin/products/" + productId;
+		}
+	</script>
+	<script th:replace="~{/fragments/script :: myscript}">
+			</script>
+
+	<script th:replace="~{/fragments/script :: script}"></script>
+
+</body>
+
+</html>

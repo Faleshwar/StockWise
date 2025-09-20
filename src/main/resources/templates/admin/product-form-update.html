@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container">
+
+			<div class="container w-75">
+				<div class="text-center text-success msg" th:if="${msg}" th:text="${msg}"></div>
+				<form th:object="${product}" th:action="@{/admin/product-update/{id}(id=${product.id})}" method="post">
+					<div class="mb-3">
+						<label for="p-name" class="form-label">Product Name</label>
+						<input th:field="*{productName}" type="text" class="form-control" id="p-name">
+						<div class="text-danger" th:if="${#fields.hasErrors('productName')}" th:errors="*{productName}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="sku" class="form-label">Sku</label>
+						<input th:field="*{sku}" type="text" class="form-control" id="sku">
+						<div class="text-danger" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="category" class="form-label">Category</label>
+						<select th:field="*{categoryDto.name}" id="category" class="form-select"
+							aria-label="Default select example">
+							<option th:value="*{categoryDto.name}" selected>Select category</option>
+							<option th:each="c : ${categories}" th:value="${c.name}" th:text="${c.name}"></option>
+						</select>
+						<div class="text-danger" th:if="${#fields.hasErrors('categoryDto')}" th:errors="*{cateogoryDto}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="p-price" class="form-label">Purchasing Price</label>
+						<input th:field="*{purchasingPrice}" type="text" class="form-control" id="p-price">
+						<div class="text-danger" th:if="${#fields.hasErrors('purchasingPrice')}" th:errors="*{purchasingPrice}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="s-price" class="form-label">Selling Price</label>
+						<input th:field="*{sellingPrice}" type="text" class="form-control" id="s-price">
+						<div class="text-danger" th:if="${#fields.hasErrors('sellingPrice')}" th:errors="*{sellingPrice}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="qty" class="form-label">Quantity</label>
+						<input th:field="*{quantity}" type="text" class="form-control" id="qty">
+						<div class="text-danger" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="m-qty" class="form-label">Minimum Quantity</label>
+						<input th:field="*{minimumQuantity}" type="text" class="form-control" id="m-qty">
+						<div class="text-danger" th:if="${#fields.hasErrors('minimumQuantity')}" th:errors="*{minimumQuantity}"></div>
+					</div>
+					<button type="submit" class="btn btn-primary">Submit</button>
+				</form>
+			</div>
+		</section>
+	</main>
+	<script th:fragment="~{/fragments/script :: script}"></script>
+	<script th:replace="~{/fragments/script :: myscript}"></script>
+</body>
+
+</html>

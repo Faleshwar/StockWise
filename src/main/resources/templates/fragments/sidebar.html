@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+	<aside th:fragment="sidebar" class="bg-primary bg-opacity-75">
+		<h3 class="p-4 text-white">Admin Dashboard</h3>
+		<nav class="nav flex-column mx-5 mt-5">
+			<a class="nav-link active mt-4 bg-info-subtle text-dark" aria-current="page" th:href="@{/admin/products}" href="#">Products</a>
+			<a class="nav-link mt-4 bg-info-subtle text-dark" href="#" th:href="@{/admin/product-form}">Add Product</a>
+			<a class="nav-link mt-4 bg-info-subtle text-dark" href="#" th:href="@{/admin/stock-move}">Stock In/Out Logs</a>
+			<a class="nav-link mt-4 bg-info-subtle text-dark" th:href="@{/admin/category-form}">Add Category</a>
+			<a class="nav-link mt-4 bg-info-subtle text-dark" th:href="@{/admin/user-list}">Users</a>
+			<a class="nav-link mt-4 bg-info-subtle text-dark" href="#" th:href="@{/admin/stock-report}">Reports</a>
+		</nav>
+
+	</aside>
+
+</body>
+
+</html>

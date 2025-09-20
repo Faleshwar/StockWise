@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+
+	<div class="container w-50">
+
+		<h3>Stock Out - <span th:text="${product.productName}"></span></h3>
+		<div class="text-danger error-msg my-2 text-center" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+		<div class="text-success msg my-2 text-center" th:if="${msg}" th:text="${msg}"></div>
+		<form th:object="${stockMove}" method="post" th:action="@{/product/outprocess/{id}(id=${product.id})}">
+			<div class="mb-3">
+				<label for="qty" class="form-label">Quantity to stock out</label>
+				<input th:field="*{quantity}" type="number" step="1" class="form-control" id="qty">
+				<div class="text-danger" th:If="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+			</div>
+			<div class="mb-3">
+				<label for="reason" class="form-label">Reason</label>
+				<select th:field="*{stockOutReason}" id="reason" class="form-select"
+					aria-label="Default select example">
+					<option value="" selected>Select reason</option>
+					<option th:each="r : ${reasons}" th:value="${r}"
+						th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(#strings.toString(r), '_', ' ')))}">
+					</option>
+				</select>
+				<div class="text-danger" th:if="${#fields.hasErrors('stockOutReason')}" th:errors="*{stockOutReason}">
+				</div>
+			</div>
+			<button type="submit" class="btn btn-primary">Confirm Stock Out</button>
+		</form>
+	</div>
+
+	<script th:replace="~{/fragments/script :: script}"></script>
+	<script th:replace="~{/fragments/script :: myscript}"></script>
+</body>
+
+</html>

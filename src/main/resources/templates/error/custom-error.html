@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+	<main class="container mt-5">
+		<div class="d-flex flex-column justify-content-center align-items-center">
+			<h1>Error Occurred</h1>
+			<p th:text="${errorMessage}">Unexpected error</p>
+			<a href="/" class="text-primary">Back</a>
+		</div>
+	</main>
+
+	<script th:replace="~{/fragments/script :: script}"></script>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container">
+			<div class="container mt-5">
+				<div class="d-flex justify-content-start">
+					<form method="get" class="container w-50 d-flex align-items-center justify-content-center gap-2">
+						<div>
+							<label for="search" class="form-label">Search</label>
+							<input name="productName" type="text" class="form-control mb-2" id="search">
+						</div>
+						<div><button type="submit" class="btn btn-primary mt-4 mx-2">Search</button></div>
+
+					</form>
+					<form method="get" class="container w-50 d-flex align-items-center justify-content-center gap-2">
+						<div>
+							<label for="filter" class="form-label">Filter by Stock In / Out</label>
+							<select name="movementType" value="" id="filter" class="form-select mb-2"
+								aria-label="Default select example">
+								<option value="" selected disabled>Select Stock Log</option>
+								<option value="0">Stock In</option>
+								<option value="1">Stock Out</option>
+							</select>
+						</div>
+						<div><button type="submit" class="btn btn-primary mt-4 mx-2">Filter</button></div>
+
+					</form>
+					<form method="get" class="container w-50 d-flex align-items-center justify-content-center gap-2">
+						<div>
+							<label for="sdate" class="form-label">Start Date</label>
+							<input name="startDate" placeholder="Start date" type="date" id="sdate"
+								class="form-control mb-2" />
+
+						</div>
+						<div>
+							<label for="edate" class="form-label">End Date</label>
+							<input name="endDate" placeholder="End date" type="date" id="edate"
+								class="form-control mb-2" />
+						</div>
+						<div><button type="submit" class="btn btn-primary mt-4 mx-2">Submit</button></div>
+
+					</form>
+				</div>
+				<div class="data">
+			
+				<table class="table">
+					<thead>
+						<tr>
+							<th scope="col">#</th>
+							<th>Product Name</th>
+							<th scope="col">Stock In/Out</th>
+							<th scope="col">Reason In</th>
+							<th scope="col">Reason Out</th>
+							<th>Quantity</th>
+							<th>Date time</th>
+							<th>Performed by</th>
+
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="s, iter : ${stockMoves}">
+							<th scope="row" th:text="${iter.index}+1">1</th>
+							<th th:text="${s.product.productName}"></th>
+							<td th:text="${s.type}"></td>
+							<td th:text="${s.stockInReason}"></td>
+							<td th:text="${s.stockOutReason}"></td>
+							<td th:text="${s.quantity}"></td>
+							<td th:text="${#temporals.format(s.dateTime, 'dd/MM/yyyy HH:mm:ss')}"></td>
+							<td th:text="${s.user.name}"></td>
+						</tr>
+					</tbody>
+				</table>
+				</div>
+			</div>
+		</section>
+
+
+	</main>
+
+
+	<script th:replace="~{/fragments/script :: script}"></script>
+	<script th:replace="~{/fragments/script :: scriptflat}"></script>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+package com.stockwise.constant;
+
+public enum StockInReason {
+	PURCHASE,
+	RETURNED_BY_CUSTOMER,
+	FOUND_MISSING_STOCK,
+	INVENTORY_ADJUSTMENT,
+	OPENING_STOCK,
+	CORRECTION,
+	DONATION_RECIEVED
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container m-5">
+			<div class="container w-75">
+				<div class="text-center text-success msg" th:if="${msg}" th:text="${msg}"></div>
+				<div class="text-center text-danger error-msg" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+				<form th:object="${product}" th:action="@{/admin/create-product}" method="post" class="needs-validation"
+					novalidate>
+					<div class="mb-3">
+						<label for="p-name" class="form-label">Product Name</label>
+						<input th:field="*{productName}" type="text" class="form-control" id="p-name" required>
+						<div class="invalid-feedback">Product name is required</div>
+						<div class="text-danger" th:errors="*{productName}" th:if="${#fields.hasErrors('productName')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="sku" class="form-label">Sku</label>
+						<input th:field="*{sku}" type="text" class="form-control" id="sku" required>
+						<div class="invalid-feedback">Sku is required</div>
+						<div class="text-danger" th:errors="*{sku}" th:if="${#fields.hasErrors('sku')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="category" class="form-label">Category</label>
+						<select th:field="*{categoryDto.name}" id="category" class="form-select"
+							aria-label="Default select example" required>
+							<option th:value="*{categoryDto.name}" selected>Select category</option>
+							<option th:each="c : ${categories}" th:value="${c.name}" th:text="${c.name}"></option>
+						</select>
+						<div class="invalid-feedback">Category is required</div>
+						<div class="text-danger" th:errors="*{categoryDto}" th:if="${#fields.hasErrors('categoryDto')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="p-price" class="form-label">Purchasing Price</label>
+						<input step="any" th:field="*{purchasingPrice}" type="number" class="form-control" id="p-price" required>
+						<div class="invalid-feedback">Purchasing Price is required</div>
+						<div class="text-danger" th:errors="*{purchasingPrice}" th:if="${#fields.hasErrors('purchasingPrice')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="s-price" class="form-label">Selling Price</label>
+						<input step="any"  th:field="*{sellingPrice}" type="number" class="form-control" id="s-price" required>
+						<div class="invalid-feedback">Selling price is required</div>
+						<div class="text-danger" th:errors="*{sellingPrice}" th:if="${#fields.hasErrors('sellingPrice')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="qty" class="form-label">Quantity</label>
+						<input  th:field="*{quantity}" type="number" step="1" class="form-control" id="qty" required>
+						<div class="invalid-feedback">Quantity is required</div>
+						<div class="text-danger" th:errors="*{quantity}" th:if="${#fields.hasErrors('quantity')}"></div>
+					</div>
+					<div class="mb-3">
+						<label for="m-qty" class="form-label">Minimum Quantity</label>
+						<input step="1" th:field="*{minimumQuantity}" type="number" class="form-control" id="m-qty" required>
+						<div class="invalid-feedback">Minimum quantity is required</div>
+						<div class="text-danger" th:errors="*{minimumQuantity}" th:if="${#fields.hasErrors('minimumQuantity')}"></div>
+					</div>
+					<button type="submit" class="btn btn-primary">Submit</button>
+				</form>
+			</div>
+		</section>
+	</main>
+	<script th:fragment="~{/fragments/script :: script}"></script>
+	<script>
+		(() => {
+			'use strict'
+
+			// Fetch all the forms we want to apply custom Bootstrap validation styles to
+			const forms = document.querySelectorAll('.needs-validation')
+
+			// Loop over them and prevent submission
+			Array.from(forms).forEach(form => {
+				form.addEventListener('submit', event => {
+					if (!form.checkValidity()) {
+						event.preventDefault()
+						event.stopPropagation()
+					}
+
+					form.classList.add('was-validated')
+				}, false)
+			})
+		})()
+	</script>
+	<script th:replace="~{/fragments/script :: myscript}"></script>
+</body>
+
+</html>

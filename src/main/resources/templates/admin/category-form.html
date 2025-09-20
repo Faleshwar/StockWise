@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+
+<body>
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+	<main sec:authorize="hasAnyRole('ROLE_ADMIN')" class="d-flex">
+		<aside th:replace="~{/fragments/sidebar :: sidebar}"></aside>
+		<section class="main container m-5">
+			<div class="container w-50">
+				<div class="text-center text-success msg" th:if="${msg}" th:text="${msg}"></div>
+				<div class="text-center text-danger error-msg" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+				<form th:object="${category}" method="post" th:action="@{/admin/create-category}">
+					<div class="mb-3">
+						<label for="category-name" class="form-label">Category Name</label>
+						<input th:field="*{name}" type="text" class="form-control" id="category-name">
+						<div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+					</div>
+					<button type="submit" class="btn btn-primary">Create</button>
+				</form>
+			</div>
+
+
+		</section>
+	</main>
+
+	<script th:fragment="~{/fragments/script :: script}"></script>
+	<script th:replace="~{/fragments/script :: myscript}"></script>
+</body>
+
+</html>

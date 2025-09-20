@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{/fragments/head :: head}"></head>
+  <body>
+  
+	<div th:replace="~{/fragments/nav :: nav}"></div>
+	<div class="container mt-5">
+	<table class="table">
+	  <thead>
+	    <tr>
+	      <th scope="col">#</th>
+	      <th scope="col">Product Name</th>
+	      <th scope="col">SKU</th>
+	      <th scope="col">Category</th>
+		  <th>Quantity</th>
+		  <th>Actions</th>
+	    </tr>
+	  </thead>
+	  <tbody>
+	    <tr th:each="p, iter : ${products}">
+	      <th scope="row" th:text="${iter.index}+1">1</th>
+	      <td th:text="${p.productName}"></td>
+	      <td th:text="${p.sku}"></td>
+	      <td th:text="${p.categoryDto.name}"></td>
+		  <td th:text="${p.quantity}"></td>
+		  <td>
+			<a th:href="@{/product/in/{id}(id=${p.id})}" class="btn btn-success">Stock In</a>
+			<a th:href="@{/product/out/{id}(id=${p.id})}" class="btn btn-info">Stock Out</a>
+		  </td>
+	    </tr>
+	  </tbody>
+	</table>
+	</div>
+    
+  <script th:replace="~{/fragments/script :: script}"></script>
+  </body>
+  
+</html>
